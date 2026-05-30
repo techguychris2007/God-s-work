@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator - House of Kingdom Family Church</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e40af 0%, #dc2626 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: #f59e0b;
+        }
+
+        h1 {
+            color: #1f2937;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .form-section {
+            background: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #1e40af;
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            flex: 1;
+            min-width: 140px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #1e40af;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e3a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: #dc2626;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #b91c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-warning {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #d97706;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+        }
+
+        .qr-output {
+            text-align: center;
+            padding: 2rem;
+            background: #f9fafb;
+            border-radius: 10px;
+            border: 2px dashed #d1d5db;
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .qr-output.active {
+            display: block;
+        }
+
+        #qr-code {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .qr-output h3 {
+            color: #374151;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .download-buttons button {
+            flex: 0 1 auto;
+            min-width: 120px;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+        }
+
+        .preset-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .preset-btn {
+            padding: 12px;
+            background: white;
+            border: 2px solid #1e40af;
+            color: #1e40af;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .preset-btn:hover {
+            background: #1e40af;
+            color: white;
+        }
+
+        .success-message {
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #10b981;
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        .info-box {
+            background: #fef3c7;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #f59e0b;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            color: #78350f;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .preset-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                min-width: unset;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span style="font-size: 2.5rem;">⛪</span>
+                <h1>House of Kingdom Family Church</h1>
+            </div>
+            <p class="subtitle">QR Code Generator - Attendance & Events</p>
+        </header>
+
+        <div class="info-box">
+            <strong>ℹ️ Usage:</strong> Generate custom QR codes for attendance check-ins, event registration, giving, and more. Share these codes with your congregation.
+        </div>
+
+        <div class="success-message" id="success-message">
+            <strong>✓ Success!</strong> Your QR code has been generated successfully.
+        </div>
+
+        <!-- Quick Presets -->
+        <div class="form-section">
+            <label style="margin-bottom: 1rem;">Quick Presets</label>
+            <div class="preset-buttons">
+                <button class="preset-btn" onclick="loadPreset('attendance')">
+                    <span style="font-size: 1.2rem;">📋</span><br>Attendance Check-in
+                </button>
+                <button class="preset-btn" onclick="loadPreset('giving')">
+                    <span style="font-size: 1.2rem;">💝</span><br>Give/Donate
+                </button>
+                <button class="preset-btn" onclick="loadPreset('event')">
+                    <span style="font-size: 1.2rem;">🎉</span><br>Event Registration
+                </button>
+                <button class="preset-btn" onclick="loadPreset('contact')">
+                    <span style="font-size: 1.2rem;">📞</span><br>Contact Form
+                </button>
+            </div>
+        </div>
+
+        <!-- Manual Configuration -->
+        <div class="form-section">
+            <h3 style="color: #374151; margin-bottom: 1rem; font-size: 1.1rem;">Create Custom QR Code</h3>
+
+            <div class="form-group">
+                <label for="qr-type">QR Code Type</label>
+                <select id="qr-type" onchange="updateQRType()">
+                    <option value="url">URL/Website Link</option>
+                    <option value="text">Plain Text</option>
+                    <option value="vcard">Contact (vCard)</option>
+                    <option value="event">Event Details</option>
+                </select>
+            </div>
+
+            <!-- URL Input -->
+            <div id="url-input" class="form-group">
+                <label for="qr-url">URL</label>
+                <input type="url" id="qr-url" placeholder="https://kingdomfamily.church/attendance">
+            </div>
+
+            <!-- Text Input -->
+            <div id="text-input" class="form-group" style="display: none;">
+                <label for="qr-text">Text Content</label>
+                <textarea id="qr-text" placeholder="Enter text to encode..."></textarea>
+            </div>
+
+            <!-- vCard Input -->
+            <div id="vcard-input" style="display: none;">
+                <div class="form-group">
+                    <label for="vcard-name">Name</label>
+                    <input type="text" id="vcard-name" placeholder="Pastor John Smith">
+                </div>
+                <div class="form-group">
+                    <label for="vcard-phone">Phone</label>
+                    <input type="tel" id="vcard-phone" placeholder="+1-555-123-4567">
+                </div>
+                <div class="form-group">
+                    <label for="vcard-email">Email</label>
+                    <input type="email" id="vcard-email" placeholder="pastor@kingdomfamily.church">
+                </div>
+                <div class="form-group">
+                    <label for="vcard-org">Organization</label>
+                    <input type="text" id="vcard-org" placeholder="House of Kingdom Family Church">
+                </div>
+            </div>
+
+            <!-- Event Input -->
+            <div id="event-input" style="display: none;">
+                <div class="form-group">
+                    <label for="event-title">Event Title</label>
+                    <input type="text" id="event-title" placeholder="Youth Bowling Night">
+                </div>
+                <div class="form-group">
+                    <label for="event-date">Date & Time</label>
+                    <input type="datetime-local" id="event-date">
+                </div>
+                <div class="form-group">
+                    <label for="event-location">Location</label>
+                    <input type="text" id="event-location" placeholder="Kingdom Bowling Center">
+                </div>
+                <div class="form-group">
+                    <label for="event-description">Description</label>
+                    <textarea id="event-description" placeholder="Event details..."></textarea>
+                </div>
+            </div>
+
+            <!-- QR Code Settings -->
+            <div class="form-group">
+                <label for="qr-size">QR Code Size</label>
+                <select id="qr-size">
+                    <option value="200">Small (200x200)</option>
+                    <option value="300" selected>Medium (300x300)</option>
+                    <option value="400">Large (400x400)</option>
+                    <option value="500">Extra Large (500x500)</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-primary" onclick="generateQRCode()">Generate QR Code</button>
+                <button class="btn-warning" onclick="resetForm()">Reset</button>
+            </div>
+        </div>
+
+        <!-- QR Code Output -->
+        <div class="qr-output" id="qr-output">
+            <h3>Your QR Code</h3>
+            <div id="qr-code"></div>
+            <div id="qr-data-display" style="text-align: left; background: white; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.85rem; word-break: break-all; color: #6b7280;"></div>
+            <div class="download-buttons">
+                <button class="btn-success" onclick="downloadQRCode('png')">📥 Download PNG</button>
+                <button class="btn-success" onclick="downloadQRCode('jpg')">📥 Download JPG</button>
+                <button class="btn-secondary" onclick="printQRCode()">🖨️ Print</button>
+            </div>
+        </div>
+
+        <!-- Usage Examples -->
+        <div style="margin-top: 2rem; padding: 1.5rem; background: #f0f9ff; border-radius: 8px; border-left: 4px solid #1e40af;">
+            <h4 style="color: #1f2937; margin-bottom: 1rem;">Usage Examples</h4>
+            <ul style="list-style: none; padding: 0; font-size: 0.9rem; color: #4b5563;">
+                <li style="margin-bottom: 0.75rem;"><strong>📋 Attendance:</strong> Print QR codes on check-in sheets or project during services</li>
+                <li style="margin-bottom: 0.75rem;"><strong>💝 Giving:</strong> Display on monitors during services to collect donations</li>
+                <li style="margin-bottom: 0.75rem;"><strong>🎉 Events:</strong> Include in invitations and promotional materials</li>
+                <li style="margin-bottom: 0.75rem;"><strong>📞 Contact:</strong> Share pastor and staff contact information instantly</li>
+                <li><strong>🎯 Ministries:</strong> Create codes linking to specific ministry pages or registration forms</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        let currentQRCode = null;
+        let generatedData = '';
+
+        function updateQRType() {
+            const type = document.getElementById('qr-type').value;
+            
+            document.getElementById('url-input').style.display = type === 'url' ? 'block' : 'none';
+            document.getElementById('text-input').style.display = type === 'text' ? 'block' : 'none';
+            document.getElementById('vcard-input').style.display = type === 'vcard' ? 'block' : 'none';
+            document.getElementById('event-input').style.display = type === 'event' ? 'block' : 'none';
+        }
+
+        function loadPreset(preset) {
+            resetForm();
+            document.getElementById('qr-type').value = 'url';
+            updateQRType();
+
+            switch(preset) {
+                case 'attendance':
+                    document.getElementById('qr-url').value = 'https://kingdomfamily.church/attendance';
+                    break;
+                case 'giving':
+                    document.getElementById('qr-url').value = 'https://kingdomfamily.church/giving';
+                    break;
+                case 'event':
+                    document.getElementById('qr-url').value = 'https://kingdomfamily.church/events';
+                    break;
+                case 'contact':
+                    document.getElementById('qr-url').value = 'https://kingdomfamily.church/contact';
+                    break;
+            }
+        }
+
+        function generateQRCode() {
+            const type = document.getElementById('qr-type').value;
+            const size = parseInt(document.getElementById('qr-size').value);
+            let data = '';
+
+            switch(type) {
+                case 'url':
+                    data = document.getElementById('qr-url').value;
+                    if (!data) { alert('Please enter a URL'); return; }
+                    break;
+                case 'text':
+                    data = document.getElementById('qr-text').value;
+                    if (!data) { alert('Please enter text'); return; }
+                    break;
+                case 'vcard':
+                    const name = document.getElementById('vcard-name').value || 'Church Staff';
+                    const phone = document.getElementById('vcard-phone').value;
+                    const email = document.getElementById('vcard-email').value;
+                    const org = document.getElementById('vcard-org').value;
+                    
+                    data = `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\n${phone ? `TEL:${phone}\n` : ''}${email ? `EMAIL:${email}\n` : ''}${org ? `ORG:${org}\n` : ''}END:VCARD`;
+                    break;
+                case 'event':
+                    const title = document.getElementById('event-title').value || 'Church Event';
+                    const location = document.getElementById('event-location').value;
+                    const eventDesc = document.getElementById('event-description').value;
+                    
+                    data = `EVENT: ${title}\nLOCATION: ${location}\n${eventDesc}`;
+                    break;
+            }
+
+            generatedData = data;
+
+            // Clear previous QR code
+            document.getElementById('qr-code').innerHTML = '';
+            
+            // Generate new QR code
+            new QRCode(document.getElementById('qr-code'), {
+                text: data,
+                width: size,
+                height: size,
+                colorDark: '#1e40af',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            // Display data
+            document.getElementById('qr-data-display').textContent = data;
+
+            // Show output
+            document.getElementById('qr-output').classList.add('active');
+            document.getElementById('success-message').classList.add('active');
+            
+            setTimeout(() => {
+                document.getElementById('success-message').classList.remove('active');
+            }, 3000);
+        }
+
+        function downloadQRCode(format) {
+            const canvas = document.querySelector('#qr-code canvas');
+            if (!canvas) return;
+
+            const link = document.createElement('a');
+            link.href = canvas.toDataURL(`image/${format}`);
+            link.download = `qr-code-${new Date().getTime()}.${format}`;
+            link.click();
+        }
+
+        function printQRCode() {
+            const canvas = document.querySelector('#qr-code canvas');
+            if (!canvas) return;
+
+            const printWindow = window.open();
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>QR Code - House of Kingdom Family Church</title>
+                    <style>
+                        body { text-align: center; padding: 2rem; font-family: Arial, sans-serif; }
+                        img { max-width: 400px; }
+                        p { color: #666; margin-top: 1rem; }
+                    </style>
+                </head>
+                <body>
+                    <h2>House of Kingdom Family Church</h2>
+                    <img src="${canvas.toDataURL()}" />
+                    <p>Generated: ${new Date().toLocaleString()}</p>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            setTimeout(() => printWindow.print(), 250);
+        }
+
+        function resetForm() {
+            document.getElementById('qr-type').value = 'url';
+            document.getElementById('qr-url').value = '';
+            document.getElementById('qr-text').value = '';
+            document.getElementById('vcard-name').value = '';
+            document.getElementById('vcard-phone').value = '';
+            document.getElementById('vcard-email').value = '';
+            document.getElementById('vcard-org').value = '';
+            document.getElementById('event-title').value = '';
+            document.getElementById('event-date').value = '';
+            document.getElementById('event-location').value = '';
+            document.getElementById('event-description').value = '';
+            document.getElementById('qr-output').classList.remove('active');
+            updateQRType();
+        }
+
+        // Initialize
+        updateQRType();
+    </script>
+</body>
+</html>

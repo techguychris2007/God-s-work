@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Check-in - House of Kingdom Family Church</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        .attendance-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .qr-section, .manual-checkin-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        #qr-code-container {
+            text-align: center;
+            padding: 2rem;
+            background: var(--light-color);
+            border-radius: 10px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #qr-code-container > div {
+            margin: auto;
+        }
+
+        .qr-instructions {
+            background: #fef3c7;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .success-message {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem;
+            background-color: #d1fae5;
+            color: #065f46;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--success-color);
+        }
+
+        .error-message {
+            padding: 1rem;
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .checkin-form {
+            margin-top: 1.5rem;
+        }
+
+        .checkin-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .attendance-data {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--light-color);
+            border-radius: 8px;
+        }
+
+        .attendance-item {
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .attendance-item .name {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .attendance-item .time {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .attendance-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-church"></i>
+                <h1>House of Kingdom Family Church</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="devotional.html">Daily Devotional</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="ministries.html">Ministries</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Attendance Check-in</h1>
+        <p>Welcome! Please check in using the QR code or form below</p>
+    </div>
+
+    <!-- Page Content -->
+    <div class="page-content">
+        <div class="container">
+            <div class="attendance-container">
+                <!-- QR Code Section -->
+                <div class="qr-section">
+                    <h2>Scan QR Code</h2>
+                    <p>Use your phone camera or QR code reader to scan and check in instantly</p>
+                    <div id="qr-code-container">
+                        <!-- QR code will be generated here -->
+                    </div>
+                    <div class="qr-instructions">
+                        <strong>How it works:</strong>
+                        <p>1. Point your phone camera at the QR code above</p>
+                        <p>2. Follow the link to complete your check-in</p>
+                        <p>3. Your attendance will be recorded automatically</p>
+                    </div>
+                </div>
+
+                <!-- Manual Check-in Section -->
+                <div class="manual-checkin-section">
+                    <h2>Manual Check-in</h2>
+                    <p>Don't have a QR scanner? Check in manually below</p>
+                    <form class="checkin-form" id="manual-checkin-form">
+                        <div class="form-group">
+                            <label for="visitor-name">Full Name *</label>
+                            <input type="text" id="visitor-name" name="name" required placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="visitor-email">Email Address</label>
+                            <input type="email" id="visitor-email" name="email" placeholder="Your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="visitor-phone">Phone Number</label>
+                            <input type="tel" id="visitor-phone" name="phone" placeholder="Your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="visitor-attendance">Service Attended *</label>
+                            <select id="visitor-attendance" name="service" required>
+                                <option value="">-- Select Service --</option>
+                                <option value="Sunday 8am">Sunday 8:00 AM Service</option>
+                                <option value="Sunday 10am">Sunday 10:00 AM Service</option>
+                                <option value="Wednesday 6:30pm">Wednesday 6:30 PM Service</option>
+                                <option value="Friday 7pm">Friday 7:00 PM Bible Study</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="visitor-status">Visitor Status</label>
+                            <select id="visitor-status" name="status">
+                                <option value="First Time">First Time Visitor</option>
+                                <option value="Returning">Returning Visitor</option>
+                                <option value="Member">Church Member</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="visitor-notes">Prayer Request or Notes (Optional)</label>
+                            <textarea id="visitor-notes" name="notes" placeholder="Any prayer requests or notes..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large">Check In</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Today's Attendance -->
+            <div class="attendance-data">
+                <h3><i class="fas fa-list-check" style="color: var(--primary-color); margin-right: 10px;"></i>Today's Check-ins</h3>
+                <div id="attendance-list">
+                    <p style="color: #6b7280;">Waiting for check-ins...</p>
+                </div>
+            </div>
+
+            <!-- Information Section -->
+            <div style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, var(--light-color) 0%, #fef3c7 100%); border-radius: 10px; border-left: 4px solid var(--primary-color);">
+                <h3>Why We Track Attendance</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: var(--success-color); margin-right: 10px;"></i>To maintain accurate church records and statistics</li>
+                    <li style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: var(--success-color); margin-right: 10px;"></i>To help us reach out to members who may need support</li>
+                    <li style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: var(--success-color); margin-right: 10px;"></i>To plan more effectively for future services and events</li>
+                    <li style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: var(--success-color); margin-right: 10px;"></i>To follow up with visitors and welcome them to our church family</li>
+                    <li style="margin-bottom: 1rem;"><i class="fas fa-check" style="color: var(--success-color); margin-right: 10px;"></i>To ensure we have the resources needed for our ministries</li>
+                </ul>
+                <p style="margin-top: 1rem; font-weight: 500;">Your privacy is important to us. All attendance data is kept confidential and secure.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>House of Kingdom Family Church is committed to spreading the Gospel and building a strong faith community.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>Email: info@kingdomfamily.church</p>
+                <p>Phone: (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 House of Kingdom Family Church. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Generate QR Code
+            const qrContainer = document.getElementById('qr-code-container');
+            const currentDate = new Date();
+            const attendanceValue = `HOK_Church_Attendance_${currentDate.toISOString()}`;
+            
+            new QRCode(qrContainer, {
+                text: attendanceValue,
+                width: 250,
+                height: 250,
+                colorDark: "#1e40af",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            // Handle manual check-in
+            document.getElementById('manual-checkin-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('visitor-name').value;
+                const email = document.getElementById('visitor-email').value;
+                const phone = document.getElementById('visitor-phone').value;
+                const service = document.getElementById('visitor-attendance').value;
+                const status = document.getElementById('visitor-status').value;
+                const notes = document.getElementById('visitor-notes').value;
+
+                const attendance = {
+                    id: Date.now(),
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    service: service,
+                    status: status,
+                    notes: notes,
+                    timestamp: new Date().toLocaleTimeString()
+                };
+
+                // Store attendance
+                let attendances = JSON.parse(localStorage.getItem('attendances') || '[]');
+                attendances.unshift(attendance);
+                localStorage.setItem('attendances', JSON.stringify(attendances));
+
+                // Show success message
+                const form = document.getElementById('manual-checkin-form');
+                const successMsg = document.createElement('div');
+                successMsg.className = 'success-message';
+                successMsg.innerHTML = `<i class="fas fa-check-circle"></i> Thank you ${name}! Your check-in has been recorded.`;
+                form.parentNode.insertBefore(successMsg, form);
+
+                // Reset form
+                form.reset();
+
+                // Remove success message after 5 seconds
+                setTimeout(() => successMsg.remove(), 5000);
+
+                // Update attendance list
+                displayAttendances();
+            });
+
+            displayAttendances();
+        });
+
+        function displayAttendances() {
+            const attendances = JSON.parse(localStorage.getItem('attendances') || '[]');
+            const attendanceList = document.getElementById('attendance-list');
+
+            if (attendances.length === 0) {
+                attendanceList.innerHTML = '<p style="color: #6b7280;">No check-ins yet. Come back after services!</p>';
+                return;
+            }
+
+            let html = '';
+            attendances.slice(0, 10).forEach(att => {
+                html += `
+                    <div class="attendance-item">
+                        <div class="name">${att.name}</div>
+                        <div style="font-size: 0.9rem; color: #6b7280;">
+                            <span style="background: var(--light-color); padding: 3px 10px; border-radius: 20px; margin-right: 10px;">${att.status}</span>
+                            <span style="background: var(--light-color); padding: 3px 10px; border-radius: 20px;">${att.service}</span>
+                        </div>
+                        <div class="time"><i class="fas fa-clock" style="margin-right: 5px;"></i>${att.timestamp}</div>
+                    </div>
+                `;
+            });
+
+            attendanceList.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

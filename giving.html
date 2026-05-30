@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Give - House of Kingdom Family Church</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .giving-options-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .giving-option {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 4px solid transparent;
+        }
+
+        .giving-option:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .giving-option:nth-child(1) {
+            border-top-color: var(--primary-color);
+        }
+
+        .giving-option:nth-child(2) {
+            border-top-color: var(--secondary-color);
+        }
+
+        .giving-option:nth-child(3) {
+            border-top-color: var(--accent-color);
+        }
+
+        .giving-option:nth-child(4) {
+            border-top-color: var(--success-color);
+        }
+
+        .giving-option i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .giving-option:nth-child(1) i {
+            color: var(--primary-color);
+        }
+
+        .giving-option:nth-child(2) i {
+            color: var(--secondary-color);
+        }
+
+        .giving-option:nth-child(3) i {
+            color: var(--accent-color);
+        }
+
+        .giving-option:nth-child(4) i {
+            color: var(--success-color);
+        }
+
+        .giving-form {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .giving-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .method-btn {
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .method-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .method-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .info-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .funds-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .fund-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .fund-percentage {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .fund-name {
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .giving-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-church"></i>
+                <h1>House of Kingdom Family Church</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="devotional.html">Daily Devotional</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="ministries.html">Ministries</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Support Our Ministry</h1>
+        <p>Your generosity enables us to fulfill God's mission in our community and beyond</p>
+    </div>
+
+    <!-- Page Content -->
+    <div class="page-content">
+        <div class="container">
+            <!-- Giving Options -->
+            <div class="giving-options-container">
+                <div class="giving-option">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Online Giving</h3>
+                    <p>Give securely online through our website. One-time or recurring gifts.</p>
+                    <a href="#online-form" class="btn btn-primary" style="margin-top: 1rem;">Give Online</a>
+                </div>
+                <div class="giving-option">
+                    <i class="fas fa-church"></i>
+                    <h3>In Person</h3>
+                    <p>Give during services or visit our office during business hours.</p>
+                    <a href="contact.html" class="btn btn-secondary" style="margin-top: 1rem;">Directions</a>
+                </div>
+                <div class="giving-option">
+                    <i class="fas fa-bank"></i>
+                    <h3>Bank Transfer</h3>
+                    <p>Set up automatic recurring gifts through your bank.</p>
+                    <a href="contact.html" class="btn btn-primary" style="margin-top: 1rem;">Bank Info</a>
+                </div>
+                <div class="giving-option">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Other Methods</h3>
+                    <p>Stocks, real estate, legacy giving, and more. Contact us for details.</p>
+                    <a href="contact.html" class="btn btn-secondary" style="margin-top: 1rem;">Learn More</a>
+                </div>
+            </div>
+
+            <!-- Online Giving Form -->
+            <div class="giving-form" id="online-form">
+                <h2>Give Online</h2>
+                <form id="giving-form">
+                    <div class="info-box">
+                        <p><i class="fas fa-lock" style="color: var(--success-color); margin-right: 8px;"></i><strong>Your information is secure and confidential.</strong></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="giving-name">Full Name *</label>
+                        <input type="text" id="giving-name" name="name" required placeholder="Your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="giving-email">Email Address *</label>
+                        <input type="email" id="giving-email" name="email" required placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="giving-phone">Phone Number (Optional)</label>
+                        <input type="tel" id="giving-phone" name="phone" placeholder="(555) 123-4567">
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="giving-amount">Amount ($) *</label>
+                            <input type="number" id="giving-amount" name="amount" required placeholder="100.00" min="1" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label for="giving-frequency">Frequency</label>
+                            <select id="giving-frequency" name="frequency">
+                                <option value="one-time">One Time</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="monthly">Monthly</option>
+                                <option value="yearly">Yearly</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="giving-purpose">Fund Purpose</label>
+                        <select id="giving-purpose" name="purpose">
+                            <option value="general">General Fund (Operating Costs)</option>
+                            <option value="building">Building Fund (Facility Improvements)</option>
+                            <option value="missions">Missions & Outreach</option>
+                            <option value="children">Children's Ministry</option>
+                            <option value="youth">Youth Ministry</option>
+                            <option value="worship">Worship Ministry</option>
+                            <option value="emergency">Benevolence Fund (Emergency Assistance)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="giving-notes">Special Instructions (Optional)</label>
+                        <textarea id="giving-notes" name="notes" placeholder="Any special instructions for your gift..."></textarea>
+                    </div>
+
+                    <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Payment Method</h4>
+                    <div class="giving-methods">
+                        <button type="button" class="method-btn active" onclick="selectPaymentMethod(this, 'credit')">
+                            <i class="fas fa-credit-card"></i> Credit Card
+                        </button>
+                        <button type="button" class="method-btn" onclick="selectPaymentMethod(this, 'debit')">
+                            <i class="fas fa-credit-card"></i> Debit Card
+                        </button>
+                        <button type="button" class="method-btn" onclick="selectPaymentMethod(this, 'bank')">
+                            <i class="fas fa-university"></i> Bank Transfer
+                        </button>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large" style="width: 100%; margin-top: 1.5rem;">
+                        <i class="fas fa-check"></i> Complete Gift
+                    </button>
+                </form>
+            </div>
+
+            <!-- How Your Giving Is Used -->
+            <h2 style="margin-top: 3rem; text-align: center;">How Your Giving Is Used</h2>
+            <div class="funds-breakdown">
+                <div class="fund-item">
+                    <div class="fund-percentage">40%</div>
+                    <div class="fund-name">Ministry Programs</div>
+                    <p style="font-size: 0.9rem; color: #6b7280;">Children, youth, worship, and community programs</p>
+                </div>
+                <div class="fund-item">
+                    <div class="fund-percentage">30%</div>
+                    <div class="fund-name">Staff & Leadership</div>
+                    <p style="font-size: 0.9rem; color: #6b7280;">Pastors, teachers, and pastoral staff compensation</p>
+                </div>
+                <div class="fund-item">
+                    <div class="fund-percentage">15%</div>
+                    <div class="fund-name">Facility & Operations</div>
+                    <p style="font-size: 0.9rem; color: #6b7280;">Building maintenance, utilities, and overhead</p>
+                </div>
+                <div class="fund-item">
+                    <div class="fund-percentage">15%</div>
+                    <div class="fund-name">Missions & Outreach</div>
+                    <p style="font-size: 0.9rem; color: #6b7280;">Local and global mission work, benevolence</p>
+                </div>
+            </div>
+
+            <!-- Tithing Information -->
+            <div style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, var(--light-color) 0%, #dbeafe 100%); border-radius: 10px; border-left: 4px solid var(--primary-color);">
+                <h3><i class="fas fa-book-open" style="color: var(--primary-color); margin-right: 10px;"></i>Understanding Tithing & Giving</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                    <div>
+                        <h4><i class="fas fa-heart" style="color: var(--accent-color); margin-right: 8px;"></i>Biblical Foundation</h4>
+                        <p>Tithing (10% of income) is a biblical principle taught throughout Scripture as an act of worship and trust in God's provision.</p>
+                    </div>
+                    <div>
+                        <h4><i class="fas fa-face-smile" style="color: var(--primary-color); margin-right: 8px;"></i>God Loves a Cheerful Giver</h4>
+                        <p>2 Corinthians 9:7 reminds us that giving should come from a joyful heart, not from obligation or pressure.</p>
+                    </div>
+                    <div>
+                        <h4><i class="fas fa-leaf" style="color: var(--success-color); margin-right: 8px;"></i>Blessing & Growth</h4>
+                        <p>Many discover that faithful giving strengthens their faith and opens them to God's blessings in unexpected ways.</p>
+                    </div>
+                    <div>
+                        <h4><i class="fas fa-helping-hands" style="color: var(--secondary-color); margin-right: 8px;"></i>Supporting Ministry</h4>
+                        <p>Your gifts directly enable our church to minister to people and build God's kingdom in our community.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax Information -->
+            <div style="margin-top: 2rem; padding: 2rem; background: white; border-radius: 10px; border: 1px solid var(--border-color);">
+                <h4><i class="fas fa-info-circle" style="color: var(--primary-color); margin-right: 8px;"></i>Tax Information</h4>
+                <p>House of Kingdom Family Church is a 501(c)(3) nonprofit organization. Your contribution is tax-deductible to the extent allowed by law. Our EIN is 12-3456789. For your records, we email detailed receipts and annual giving statements.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>House of Kingdom Family Church is committed to spreading the Gospel and building a strong faith community.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>Email: info@kingdomfamily.church</p>
+                <p>Phone: (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 House of Kingdom Family Church. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function selectPaymentMethod(btn, method) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+            // Add active class to clicked button
+            btn.classList.add('active');
+            // Store selected method
+            document.getElementById('giving-form').dataset.paymentMethod = method;
+        }
+
+        document.getElementById('giving-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Simulate processing
+            alert('Thank you for your generous giving! Your donation has been recorded. A confirmation email will be sent shortly.');
+
+            // Reset form
+            e.target.reset();
+            document.querySelectorAll('.method-btn')[0].classList.add('active');
+        });
+    </script>
+</body>
+</html>

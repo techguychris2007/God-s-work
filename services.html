@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - House of Kingdom Family Church</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .service-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-color);
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-time {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .service-item h3 {
+            color: var(--dark-color);
+            margin: 1rem 0;
+        }
+
+        .service-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .detail {
+            padding: 1rem;
+            background: var(--light-color);
+            border-radius: 8px;
+        }
+
+        .detail i {
+            color: var(--accent-color);
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .service-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-church"></i>
+                <h1>House of Kingdom Family Church</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="devotional.html">Daily Devotional</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="ministries.html">Ministries</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Our Services</h1>
+        <p>Join us for worship, fellowship, and spiritual growth</p>
+    </div>
+
+    <!-- Page Content -->
+    <div class="page-content">
+        <div class="container">
+            <div class="service-item">
+                <span class="service-time"><i class="fas fa-calendar"></i> Sundays 8:00 AM</span>
+                <h3>Early Worship Service</h3>
+                <p>Start your Sunday morning with our energetic early service. This service features contemporary worship music, powerful preaching, and an atmosphere perfect for spiritual renewal.</p>
+                <div class="service-details">
+                    <div class="detail">
+                        <i class="fas fa-clock"></i>
+                        <strong>Duration:</strong> 60 minutes
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-users"></i>
+                        <strong>Capacity:</strong> 200+ attendees
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-child"></i>
+                        <strong>Children's Check-in:</strong> Available
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-headphones"></i>
+                        <strong>Features:</strong> Hearing assist available
+                    </div>
+                </div>
+                <p><strong>What to expect:</strong> Warm welcome, prayer, worship singing, practical Bible teaching, and altar/prayer time. Consider arriving 15 minutes early.</p>
+                <a href="attendance.html" class="btn btn-primary">Check In</a>
+            </div>
+
+            <div class="service-item">
+                <span class="service-time"><i class="fas fa-calendar"></i> Sundays 10:00 AM</span>
+                <h3>Main Worship Service</h3>
+                <p>Our primary Sunday service with full band worship, inspiring messages from our pastors, and opportunities to connect with our church community. This is our most attended service.</p>
+                <div class="service-details">
+                    <div class="detail">
+                        <i class="fas fa-clock"></i>
+                        <strong>Duration:</strong> 90 minutes
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-users"></i>
+                        <strong>Capacity:</strong> 400+ attendees
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-child"></i>
+                        <strong>Children's Ministry:</strong> Sunday School available
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-wheelchair"></i>
+                        <strong>Accessibility:</strong> Fully accessible
+                    </div>
+                </div>
+                <p><strong>What to expect:</strong> Our full worship experience with the complete band, engaging sermon, contemporary and traditional music, baptisms (1st Sunday monthly), and community fellowship with coffee and refreshments.</p>
+                <a href="attendance.html" class="btn btn-primary">Check In</a>
+            </div>
+
+            <div class="service-item">
+                <span class="service-time"><i class="fas fa-book"></i> Wednesdays 6:30 PM</span>
+                <h3>Midweek Bible Study</h3>
+                <p>Mid-week spiritual development focused on deeper Bible study and discussion. A great way to dig deeper into Scripture and build relationships with fellow believers.</p>
+                <div class="service-details">
+                    <div class="detail">
+                        <i class="fas fa-clock"></i>
+                        <strong>Duration:</strong> 75 minutes
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-book"></i>
+                        <strong>Format:</strong> Teaching + Discussion
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-coffee"></i>
+                        <strong>Refreshments:</strong> Light snacks provided
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-external-link-alt"></i>
+                        <strong>Dynamic:</strong> Interactive & engaging
+                    </div>
+                </div>
+                <p><strong>Current Series:</strong> Studying the Book of Romans - Paul's foundational letter on grace, faith, and salvation. Free study guides provided.</p>
+                <a href="attendance.html" class="btn btn-primary">Check In</a>
+            </div>
+
+            <div class="service-item">
+                <span class="service-time"><i class="fas fa-pray"></i> Fridays 7:00 PM</span>
+                <h3>Prayer & Intercession Night</h3>
+                <p>A dedicated time for corporate prayer and intercession. Join our prayer warriors as we lift up our church, community, nation, and world to God in prayer.</p>
+                <div class="service-details">
+                    <div class="detail">
+                        <i class="fas fa-clock"></i>
+                        <strong>Duration:</strong> 60 minutes
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-hands-praying"></i>
+                        <strong>Focus:</strong> Corporate intercession
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-heart"></i>
+                        <strong>Theme:</strong> Transformational prayer
+                    </div>
+                    <div class="detail">
+                        <i class="fas fa-people-group"></i>
+                        <strong>Atmosphere:</strong> Intimate & honest
+                    </div>
+                </div>
+                <p><strong>What to expect:</strong> Scripture reading, guided prayer sessions, praise music, time for personal prayer requests, and community support. All denominational backgrounds welcome.</p>
+                <a href="attendance.html" class="btn btn-primary">Check In</a>
+            </div>
+
+            <!-- Additional Info -->
+            <div style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, var(--light-color) 0%, #dbeafe 100%); border-radius: 10px; border-left: 4px solid var(--primary-color);">
+                <h2>Service Information</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                    <div>
+                        <h4><i class="fas fa-map-pin" style="color: var(--color-primary); margin-right: 10px;"></i>Location</h4>
+                        <p>123 Faith Street<br>Kingdom City, ST 12345</p>
+                    </div>
+                    <div>
+                        <h4><i class="fas fa-phone" style="color: var(--secondary-color); margin-right: 10px;"></i>Contact</h4>
+                        <p>Phone: (555) 123-4567<br>Email: info@kingdomfamily.church</p>
+                    </div>
+                    <div>
+                        <h4><i class="fas fa-star" style="color: var(--accent-color); margin-right: 10px;"></i>First Time?</h4>
+                        <p>Stop by our welcome desk to receive a gift and learn more about our church!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>House of Kingdom Family Church is committed to spreading the Gospel and building a strong faith community.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>Email: info@kingdomfamily.church</p>
+                <p>Phone: (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 House of Kingdom Family Church. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

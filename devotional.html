@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Devotionals - House of Kingdom Family Church</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .devotional-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .dev-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dev-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .dev-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .dev-header h3 {
+            color: white;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .dev-date {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .dev-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dev-verse {
+            font-style: italic;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .dev-reflection {
+            margin-bottom: 1rem;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .dev-prayer {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+
+        .dev-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .dev-actions button {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .share-btn {
+            background-color: var(--light-color);
+            color: var(--primary-color);
+        }
+
+        .share-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .devotional-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .devotional-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-church"></i>
+                <h1>House of Kingdom Family Church</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="devotional.html" class="active">Daily Devotional</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="ministries.html">Ministries</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Daily Devotionals</h1>
+        <p>Feed your spirit with daily inspiration and Scripture</p>
+    </div>
+
+    <!-- Page Content -->
+    <div class="page-content">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <p style="font-size: 1.1rem; color: #4b5563;">
+                    <i class="fas fa-lightbulb" style="color: var(--accent-color); margin-right: 8px;"></i>
+                    Each devotional includes Scripture, reflection, and prayer to strengthen your faith.
+                </p>
+            </div>
+
+            <div class="devotional-filters">
+                <button class="filter-btn active" onclick="filterDevotionals('all')">All Devotionals</button>
+                <button class="filter-btn" onclick="filterDevotionals('faith')">Faith</button>
+                <button class="filter-btn" onclick="filterDevotionals('love')">Love</button>
+                <button class="filter-btn" onclick="filterDevotionals('strength')">Strength</button>
+            </div>
+
+            <div class="devotional-grid" id="devotional-grid">
+                <!-- Devotionals will be loaded here -->
+            </div>
+
+            <div style="padding: 2rem; background: linear-gradient(135deg, var(--light-color) 0%, #fef3c7 100%); border-radius: 10px; border-left: 4px solid var(--primary-color); margin-top: 3rem;">
+                <h3><i class="fas fa-envelope" style="color: var(--accent-color); margin-right: 10px;"></i>Subscribe to Daily Devotionals</h3>
+                <p>Get a new devotional delivered to your inbox every morning</p>
+                <form style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <input type="email" placeholder="Your email address" style="flex: 1; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px;" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>House of Kingdom Family Church is committed to spreading the Gospel and building a strong faith community.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>Email: info@kingdomfamily.church</p>
+                <p>Phone: (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 House of Kingdom Family Church. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Extended devotional data
+        const allDevotionals = [
+            {
+                id: 1,
+                title: "Faith in Action",
+                verse: "James 2:26",
+                category: "faith",
+                date: "Today",
+                reflection: "As the body without the spirit is dead, so faith without deeds is dead. Faith is not just a belief, but a way of living. When we trust in God, our actions should reflect that trust. Today, find one way to demonstrate your faith through your actions.",
+                prayer: "Lord, help me to not just believe in you, but to live out my faith through my actions. Guide me to serve others and honor you with everything I do. Amen."
+            },
+            {
+                id: 2,
+                title: "God's Faithfulness",
+                verse: "Lamentations 3:22-23",
+                category: "faith",
+                date: "Yesterday",
+                reflection: "Because of the Lord's great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness. God's faithfulness never wavers. Every morning brings new mercies and renewed opportunities to trust Him.",
+                prayer: "Thank you, Father, for your unwavering faithfulness. In moments of doubt, remind me of your constant presence and endless love. Amen."
+            },
+            {
+                id: 3,
+                title: "Love Your Neighbor",
+                verse: "Matthew 22:39",
+                category: "love",
+                date: "2 Days Ago",
+                reflection: "Love your neighbor as yourself. Love is not just a feeling—it's a choice we make every day. Our neighbors include family, friends, coworkers, and even strangers. How can you show love today?",
+                prayer: "Jesus, teach me to love as you loved. Remove any barriers in my heart that prevent me from loving others. Amen."
+            },
+            {
+                id: 4,
+                title: "Strength in Weakness",
+                verse: "2 Corinthians 12:9",
+                category: "strength",
+                date: "3 Days Ago",
+                reflection: "My grace is sufficient for you, for my power is made perfect in weakness. Our weaknesses are not failures but opportunities for God to show His strength. When we acknowledge our limitations, we open ourselves to God's unlimited power.",
+                prayer: "God, help me to embrace my weaknesses and trust in your strength. When I feel inadequate, remind me that you are more than enough. Amen."
+            },
+            {
+                id: 5,
+                title: "The Power of Prayer",
+                verse: "Philippians 4:6",
+                category: "faith",
+                date: "4 Days Ago",
+                reflection: "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. Prayer is our direct line to God. Rather than worrying, we can bring our concerns to Him with confidence.",
+                prayer: "Almighty God, help me to bring my worries to you instead of carrying them alone. Grant me peace as I trust you. Amen."
+            },
+            {
+                id: 6,
+                title: "Loving Yourself",
+                verse: "1 Peter 1:14-16",
+                category: "love",
+                date: "5 Days Ago",
+                reflection: "As obedient children, do not conform to the evil desires you had when you lived in ignorance. But just as he who called you is holy, so be holy in all you do. Love yourself as God loves you by taking care of your spirit, mind, and body.",
+                prayer: "Help me to see myself as you see me, Lord. Give me the wisdom to care for myself as your beloved child. Amen."
+            }
+        ];
+
+        function displayDevotionals(devotionals) {
+            const grid = document.getElementById('devotional-grid');
+            
+            if (devotionals.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">No devotionals found in this category.</p>';
+                return;
+            }
+
+            grid.innerHTML = devotionals.map(dev => `
+                <div class="dev-card">
+                    <div class="dev-header">
+                        <h3>${dev.title}</h3>
+                        <div class="dev-date"><i class="fas fa-calendar"></i> ${dev.date}</div>
+                    </div>
+                    <div class="dev-content">
+                        <div class="dev-verse">"${dev.verse}"</div>
+                        <div class="dev-reflection">${dev.reflection}</div>
+                        <div class="dev-prayer"><strong>Prayer:</strong> ${dev.prayer}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterDevotionals(category) {
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter and display
+            let filtered = allDevotionals;
+            if (category !== 'all') {
+                filtered = allDevotionals.filter(dev => dev.category === category);
+            }
+
+            displayDevotionals(filtered);
+        }
+
+        // Load all devotionals on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            displayDevotionals(allDevotionals);
+        });
+    </script>
+</body>
+</html>

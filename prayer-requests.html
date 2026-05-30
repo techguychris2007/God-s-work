@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prayer Requests - House of Kingdom Family Church</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .prayer-request-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .prayer-form-section {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .prayer-requests-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .prayer-request-item {
+            padding: 1.5rem;
+            background: var(--light-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .prayer-request-item.processing {
+            border-left-color: var(--accent-color);
+        }
+
+        .prayer-request-item.praise {
+            border-left-color: var(--success-color);
+        }
+
+        .prayer-request-item h4 {
+            margin-top: 0;
+        }
+
+        .prayer-requester {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .prayer-category {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .prayer-category.processing {
+            background-color: var(--accent-color);
+        }
+
+        .prayer-category.praise {
+            background-color: var(--success-color);
+        }
+
+        .prayer-date {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .form-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .prayer-request-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-church"></i>
+                <h1>House of Kingdom Family Church</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="devotional.html">Daily Devotional</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="ministries.html">Ministries</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Prayer Requests</h1>
+        <p>Share your prayer needs with our praying community</p>
+    </div>
+
+    <!-- Page Content -->
+    <div class="page-content">
+        <div class="container">
+            <div class="prayer-request-container">
+                <!-- Prayer Request Form -->
+                <div class="prayer-form-section">
+                    <h2>Submit a Prayer Request</h2>
+                    <form id="prayer-form">
+                        <div class="form-group">
+                            <label for="prayer-name">Your Name (Optional)</label>
+                            <input type="text" id="prayer-name" name="name" placeholder="Your name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prayer-email">Email Address</label>
+                            <input type="email" id="prayer-email" name="email" placeholder="your@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prayer-category">Category</label>
+                            <select id="prayer-category" name="category">
+                                <option value="health">Health & Healing</option>
+                                <option value="family">Family</option>
+                                <option value="financial">Financial</option>
+                                <option value="job">Job & Career</option>
+                                <option value="relationship">Relationships</option>
+                                <option value="spiritual">Spiritual Growth</option>
+                                <option value="lost-loved">Unsaved Loved One</option>
+                                <option value="crisis">Crisis Situation</option>
+                                <option value="praise">Praise & Thanksgiving</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prayer-request">Your Prayer Request *</label>
+                            <textarea id="prayer-request" name="request" required placeholder="Please share your specific prayer request..." style="min-height: 120px;"></textarea>
+                        </div>
+
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="prayer-public" name="public">
+                            <label for="prayer-public">Share with prayer team (uncheck to request private prayer only)</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large" style="width: 100%; margin-top: 1.5rem;">Submit Prayer Request</button>
+                    </form>
+                </div>
+
+                <!-- Prayer Requests Display -->
+                <div class="prayer-requests-section">
+                    <h2>Community Prayers</h2>
+                    <p style="color: #6b7280; margin-bottom: 1.5rem;">Join us in lifting these requests to God in prayer.</p>
+                    <div id="prayer-requests-list">
+                        <p style="color: #6b7280; text-align: center;">No public prayer requests yet. Be the first to share!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prayer Guidelines -->
+            <div style="margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #fef3c7 0%, #fef08a 100%); border-radius: 10px; border-left: 4px solid var(--accent-color);">
+                <h3><i class="fas fa-heart" style="color: var(--primary-color); margin-right: 10px;"></i>Prayer Guidelines</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                    <div>
+                        <h4><i class="fas fa-check" style="color: var(--success-color); margin-right: 8px;"></i>Specificity</h4>
+                        <p>Be specific about your request so we can pray effectively.</p>
+                    </div>
+                    <div>
+                        <h4><i class="fas fa-shield-alt" style="color: var(--primary-color); margin-right: 8px;"></i>Confidentiality</h4>
+                        <p>Your privacy matters. Request private prayer if needed.</p>
+                    </div>
+                    <div>
+                        <h4><i class="fas fa-book-open" style="color: var(--secondary-color); margin-right: 8px;"></i>Scripture-Based</h4>
+                        <p>We pray according to God's Word and will.</p>
+                    </div>
+                    <div>
+                        <h4><i class="fas fa-pray" style="color: var(--primary-color); margin-right: 8px;"></i>Faith</h4>
+                        <p>Believe God hears and answers prayer.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prayer Resources -->
+            <div style="margin-top: 2rem; padding: 2rem; background: linear-gradient(135deg, var(--light-color) 0%, #dbeafe 100%); border-radius: 10px; border-left: 4px solid var(--primary-color);">
+                <h3><i class="fas fa-compass" style="color: var(--primary-color); margin-right: 10px;"></i>Prayer Resources</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 1rem;">
+                        <strong><i class="fas fa-arrow-right" style="color: var(--accent-color); margin-right: 8px;"></i>Join Prayer Meetings</strong>
+                        <p style="margin: 0.5rem 0 0 0; color: #6b7280;">Fridays at 7:00 PM in the sanctuary</p>
+                    </li>
+                    <li style="margin-bottom: 1rem;">
+                        <strong><i class="fas fa-arrow-right" style="color: var(--accent-color); margin-right: 8px;"></i>Prayer Chain</strong>
+                        <p style="margin: 0.5rem 0 0 0; color: #6b7280;">Email prayer@kingdomfamily.church to join our prayer chain</p>
+                    </li>
+                    <li style="margin-bottom: 1rem;">
+                        <strong><i class="fas fa-arrow-right" style="color: var(--accent-color); margin-right: 8px;"></i>One-on-One Prayer</strong>
+                        <p style="margin: 0.5rem 0 0 0; color: #6b7280;">Contact us to request prayer ministry</p>
+                    </li>
+                    <li>
+                        <strong><i class="fas fa-arrow-right" style="color: var(--accent-color); margin-right: 8px;"></i>Prayer Counseling</strong>
+                        <p style="margin: 0.5rem 0 0 0; color: #6b7280;"><a href="contact.html">Schedule a prayer session</a> with our pastoral team</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>House of Kingdom Family Church is committed to spreading the Gospel and building a strong faith community.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>Email: info@kingdomfamily.church</p>
+                <p>Phone: (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 House of Kingdom Family Church. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
